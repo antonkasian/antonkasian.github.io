@@ -19,7 +19,7 @@ const LEVELS = [
       {
         type: "platform",
         kind: "basicPlatform",
-        x: 1000,
+        x: 1300,
         y: groundY - 40,
         contactHealthChange: -10,
       },
@@ -38,9 +38,9 @@ const LEVELS = [
     name: "Level 2",
     speed: 3,
     gameObjects: [
-      { type: "obstacle", kind: "spikes", x: 1600, y: groundY },
-      { type: "enemy", kind: "bug", x: 1600, y: groundY },
-      { type: "powerup", kind: "healthUp", x: 1600, y: groundY - 50 },
+      { type: "obstacle", kind: "spikes", x: 800, y: groundY },
+      { type: "enemy", kind: "bug", x: 1000, y: groundY },
+      { type: "powerup", kind: "healthUp", x: 1200, y: groundY - 50 },
       {
         type: "platform",
         kind: "basicPlatform",
