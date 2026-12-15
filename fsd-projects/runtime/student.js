@@ -1,3 +1,4 @@
+var scoreToWin = 300;
 function moveScenery() {
 
   // TODO 2: Move background scenery based on current level speed
@@ -77,10 +78,10 @@ function handleProjectileCollisions() {
   // TODO 8: Handle collisions between projectiles and enemies
   for(var i = 0; i < gameObjects.length; i++) {
     var currentObject = gameObjects[i];
-    for(var j = 0; j < projectile.length; j++) {
+    for(var j = 0; j < projectiles.length; j++) {
       var currentProjectile = projectiles[j];
-      if(isColidingWithProjectile(currentObject, currentProjectile)) {
-        handleProjectileObsticleColision(j, i)
+      if(isCollidingWithProjectile(currentObject, currentProjectile)) {
+        handleProjectileObjectCollision(j, i)
       }
     }
   }
@@ -107,10 +108,10 @@ function handleHallebotGenericCollisions() {
 function triggerLevelTransition() {
   // TODO 10: Transition to the next level or show win screen
 
-  currentLevel++;
+  currentLevelIndex++;
   gameObjects = []; 
 
-  if(currentLevelIndex >= LEVELS.length) {
+  if(currentLevelIndex >= LEVELS.length && score >= pointsToWin) {
     player.winConditionMet = true;
   } else{
     currentLevel = LEVELS[currentLevelIndex]
