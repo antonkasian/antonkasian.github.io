@@ -1,4 +1,4 @@
-var scoreToWin = 300;
+var pointsToWin = 300;
 function moveScenery() {
 
   // TODO 2: Move background scenery based on current level speed

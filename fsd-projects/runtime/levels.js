@@ -1,15 +1,18 @@
 // === LEVELS DEFINITIONS ===
 // TODOs 7, 11, and 12 will require changes to this section
+
+// draws the correct level (1,2 or 3)
 const LEVELS = [
   {
     name: "Level 1",
     speed: 2,
     gameObjects: [
-      // level 1 obsticles
-      { type: "obstacle", kind: "spikes", x: 1990, y: groundY }, 
+      // level 1 challenges to overcome
+      { type: "obstacle", kind: "own_spikes", x: 1990, y: groundY }, 
        { type: "obstacle", kind: "spikes", x: 1200, y: groundY }, 
       { type: "obstacle", kind: "spikes", x: 800, y: groundY - 130 }, 
-      { type: "enemy", kind: "bug", x: 2950, y: groundY }, // level 1 enemy
+      { type: "enemy", kind: "turtle", x: 2950, y: groundY }, // level 1 enemy
+      // level 1 heal up 
       { type: "powerup", kind: "heart", x: 1600, y: groundY - 50 }, 
      
       { 
@@ -43,11 +46,13 @@ const LEVELS = [
   {
     name: "Level 2",
     speed: 3, // level 2 hallebot speed
+    // level 2 game objects 
     gameObjects: [
       { type: "obstacle", kind: "spikes", x: 800, y: groundY },
-      { type: "enemy", kind: "bug", x: 1500, y: groundY },
+      { type: "obstacle", kind: "lazer", x: 1700, y: groundY },
+      { type: "enemy", kind: "squid", x: 2000, y: groundY },
       { type: "powerup", kind: "medkit", x: 1800, y: groundY - 50 }, 
-      {
+      { // level 2 platform setup 
         type: "platform",
         kind: "basicPlatform",
         x: 800,
@@ -63,19 +68,20 @@ const LEVELS = [
         contactHealthChange: -10,
       },
       
-
+      // level 2 goal to finish 
       { type: "goal", kind: "flag", x: 2700, y: groundY },
     ],
   },
 
-  {
+  { // level 3 
     name: "Level 3",
     speed: 4, // level 3 hallebot speed
-    gameObjects: [
-      { type: "obstacle", kind: "spikes", x: 800, y: groundY },
+    gameObjects: [ // level 3 challenges 
+      { type: "obstacle", kind: "spikes", x: 800, y: groundY }, 
       { type: "enemy", kind: "bug", x: 1500, y: groundY },
+      // level 3 powerup 
       { type: "powerup", kind: "add_points", x: 1200, y: groundY - 50 },
-      {
+      { // level 3 platform setup 
         type: "platform",
         kind: "basicPlatform",
         x: 800,
@@ -91,7 +97,7 @@ const LEVELS = [
         contactHealthChange: -10,
       },
       
-
+      // level 3 goal 
       { type: "goal", kind: "flag", x: 2700, y: groundY },
     ],
   },
@@ -106,9 +112,29 @@ let currentLevelIndex = 0;
 
 // === DEFAULT VALUES FOR EACH "type" AND "kind" OF OBJECT (STUDENT-EDITABLE) ===
 const DEFAULT_VALUES = {
+ 
   obstacle: {
     spikes: {
-      imageUrl: "images/interactable/spikes.png",
+      imageUrl: "images/interactable/own_spikes.png",
+      width: 48,
+      height: 48,
+      hitWidth: 40,
+      hitHeight: 44,
+      speedX: 0,
+      speedY: 0,
+      minY: 0,
+      maxY: 0,
+      contactHealthChange: -20,
+      contactScoreChange: 0,
+      projectileHealthChange: 0,
+      projectileScoreChange: 0,
+      hp: 0,
+      collect: false,
+    },
+
+  
+    lazer: {
+      imageUrl: "images/interactable/lazer.png",
       width: 48,
       height: 48,
       hitWidth: 40,
@@ -126,8 +152,8 @@ const DEFAULT_VALUES = {
     },
   },
   enemy: {
-    bug: {
-      imageUrl: "images/interactable/bug.png",
+    turtle: {
+      imageUrl: "images/interactable/turtle.png",
       width: 75,
       height: 75,
       hitWidth: 75,
@@ -138,7 +164,25 @@ const DEFAULT_VALUES = {
       maxY: groundY - 75,
       contactHealthChange: -25,
       contactScoreChange: 0,
-      projectileHealthChange: 0,
+      projectileHealthChange: 25,
+      projectileScoreChange: 50,
+      hp: 3,
+      collect: false,
+    },
+  
+  squid: {
+      imageUrl: "images/interactable/squid.png",
+      width: 75,
+      height: 75,
+      hitWidth: 75,
+      hitHeight: 75,
+      speedX: 0,
+      speedY: 0,
+      minY: 0,
+      maxY: groundY - 75,
+      contactHealthChange: -40,
+      contactScoreChange: 20,
+      projectileHealthChange: 25,
       projectileScoreChange: 50,
       hp: 3,
       collect: false,
@@ -252,6 +296,8 @@ const DEFAULT_VALUES = {
       hp: Infinity,
       collect: false,
     },
+
+    
   },
-};
+}
 // === END DEFAULT VALUES ===
